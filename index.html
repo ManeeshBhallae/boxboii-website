@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BoxBoii: Toughest Arcade Ever</title>
+<meta name="description" content="Dodge lasers, hit the red wall, and survive the fall to Earth. Don't get hit!">
+<meta name="theme-color" content="#070914">
+
+<link rel="canonical" href="https://boxboii.com/">
+
+<!-- Link previews. These need the full address of the site. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boxboii.com/">
+<meta property="og:site_name" content="BoxBoii">
+<meta property="og:title" content="BoxBoii: Toughest Arcade Ever">
+<meta property="og:description" content="Dodge lasers, hit the red wall, and survive the fall to Earth. Don't get hit!">
+<meta property="og:image" content="https://boxboii.com/media/share-1024x500.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="media/favicon-48.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preload" as="image" href="media/hero-poster.jpg">
+<script>
+/* "fx" turns on the scroll scenes. It stays off for people who asked for less
+   motion, and with ?still in the address (for testing the plain layout). */
+(function (d) {
+  var c = d.documentElement.classList;
+  c.remove('nojs'); c.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]still\b/.test(location.search)) c.add('fx');
+})(document);
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><img src="media/icon-256.png" width="30" height="30" alt="">BoxBoii</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it plays</a>
+      <a href="#fall">The fall</a>
+      <a href="#more">Brox &amp; skins</a>
+    </nav>
+    <button class="get" type="button" data-play>Play</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero, then a zoom into the falling chamber. From there on the game's room fills the
+     screen: it shows the five rules, then story mode, as the chamber falls from 100% to 1%. -->
+<section class="scene" id="play">
+  <span class="mark" id="how"></span>
+  <span class="mark" id="fall"></span>
+  <div class="stage">
+    <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto"
+           poster="media/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="media/hero-loop.mp4" type="video/mp4">
+    </video>
+    <video class="dive" id="dive" muted playsinline preload="auto" data-src="media/dive.mp4" aria-hidden="true" tabindex="-1"></video>
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="hero-shade" id="heroShade" aria-hidden="true"></div>
+
+    <div class="hero-content" id="heroCopy">
+      <img class="icon" src="media/icon-256.png" width="256" height="256" alt="">
+      <h1 class="title">
+        <span class="name"><span class="name-box">Box</span>Boii<span class="visually-hidden">:</span></span>
+        <span class="tagline">Toughest Arcade Ever</span>
+      </h1>
+      <p class="lede">Dodge lasers, hit the red wall, and survive the fall to Earth. Don't get hit!</p>
+      <button class="play" type="button" data-play aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        Play
+      </button>
+      <p class="note">No ads. Optional in-app purchases for Brox packs.</p>
+    </div>
+
+    <div class="playground" id="playground">
+      <div class="room" id="arena">
+        <div class="sky in" id="skyIn" aria-hidden="true"></div>
+        <canvas id="game" aria-label="A small demo of BoxBoii's chamber. Tap it to make BoxBoii jump." role="img"></canvas>
+
+        <div class="steps" id="steps">
+          <article class="step" data-step="0">
+            <span class="eyebrow">The chamber</span>
+            <h2>BoxBoii is asleep in a test chamber when it drops out of orbit.</h2>
+            <p>Now the chamber is falling to Earth, the ship's AI wants you to sit still, and every wall is armed.</p>
+          </article>
+          <article class="step" data-step="1">
+            <span class="eyebrow">How it plays · 1 of 5</span>
+            <h2>Hit the red wall to score.</h2>
+            <p>Tilt to move, tap to jump. One wall glows red: hit it to score a point. Then another lights up.</p>
+          </article>
+          <article class="step" data-step="2">
+            <span class="eyebrow">How it plays · 2 of 5</span>
+            <h2>Dodge the laser bolts.</h2>
+            <p>They are fired from all four walls, and they keep coming.</p>
+          </article>
+          <article class="step" data-step="3">
+            <span class="eyebrow">How it plays · 3 of 5</span>
+            <h2>Get out of the way of the big yellow beams.</h2>
+            <p>A thin line shows where the beam will fire. Be somewhere else.</p>
+          </article>
+          <article class="step" data-step="4">
+            <span class="eyebrow">How it plays · 4 of 5</span>
+            <h2>Escape the plasma ring before it fires.</h2>
+            <p>The ring charges up first. Get outside it in time.</p>
+          </article>
+          <article class="step" data-step="5">
+            <span class="eyebrow">How it plays · 5 of 5</span>
+            <h2>Land on the floor and your shield blocks everything.</h2>
+            <p>But the points are up on the walls.</p>
+          </article>
+          <article class="step" data-step="6">
+            <span class="eyebrow">Story mode</span>
+            <h2>Fall from deep space to the ground.</h2>
+            <p>From 100% down to 0%, while the ship's AI talks you out of it.</p>
+          </article>
+        </div>
+
+        <!-- The ship AI's lines, shown like the game's subtitles -->
+        <div class="sub" id="sub">
+          <span class="ai-tag">Ship AI</span>
+          <p id="aiLine">Awake, are we? I thought I might be alone until we're crashed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue" id="cue" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 3. Everything else -->
+<section class="block" id="more">
+  <div class="wrap">
+    <span class="eyebrow">More than a fall</span>
+    <h2>Score. Earn. Get tougher.</h2>
+    <div class="cards">
+
+      <article class="card reveal">
+        <h3>Two modes</h3>
+        <p>Story: fall from deep space to the ground. Endless: no finish line, just your best score.</p>
+        <div class="ui"><div class="panel">
+          <div class="mode"><b>Story</b><span>100% → 0%</span><div class="bar"><i style="width:58%"></i></div></div>
+          <div class="mode"><b>Endless</b><span>Best score</span><div class="bar endless"><i></i></div></div>
+        </div></div>
+      </article>
+
+      <article class="card reveal">
+        <h3>Earn Brox</h3>
+        <p>Every point you score earns one Brox. Spend Brox in the shop on new skins and extra lives.</p>
+        <div class="ui"><div class="panel brox-panel">
+          <span class="brox" aria-hidden="true"></span><b class="brox-count" id="broxCount" data-to="250">0</b>
+          <span class="brox-plus" aria-hidden="true">+1</span>
+        </div></div>
+      </article>
+
+      <article class="card reveal">
+        <h3>Skins are hit points</h3>
+        <p>Each skin is an extra hit you can take. Get hit and you drop back to the one before.</p>
+        <div class="ui"><div class="skins">
+          <div class="skin"><span class="face"><img src="media/game/box-jump.png" width="256" height="256" alt="" loading="lazy"><i></i><i></i></span><b>1 HP</b></div>
+          <div class="skin"><span class="face"><img src="media/game/skin2.jpg" width="200" height="200" alt="" loading="lazy"><i></i><i></i></span><b>2 HP</b></div>
+          <div class="skin"><span class="face"><img src="media/game/skin3.jpg" width="200" height="200" alt="" loading="lazy"><i></i><i></i></span><b>3 HP</b></div>
+          <div class="skin"><span class="face"><img src="media/game/skin4.jpg" width="200" height="200" alt="" loading="lazy"><i></i><i></i></span><b>4 HP</b></div>
+        </div></div>
+      </article>
+
+      <article class="card reveal">
+        <h3>Climb the ranks</h3>
+        <p>Pick a player name and put your best score on the online leaderboard.</p>
+        <div class="ui"><div class="panel ranks" aria-hidden="true">
+          <div class="rank"><b>1</b><i style="width:52%"></i><span></span></div>
+          <div class="rank"><b>2</b><i style="width:38%"></i><span></span></div>
+          <div class="rank you"><b>3</b><em>You</em><span>57</span></div>
+          <div class="rank"><b>4</b><i style="width:44%"></i><span></span></div>
+        </div></div>
+      </article>
+
+      <article class="card reveal">
+        <h3>Seven languages</h3>
+        <p>Text and subtitles are translated. The ship's AI keeps its own voice.</p>
+        <div class="ui"><div class="chips">
+          <span>English</span><span>Español</span><span>Français</span><span>Deutsch</span><span>Português</span><span>Italiano</span><span>Indonesia</span>
+        </div></div>
+      </article>
+
+      <article class="card reveal">
+        <h3>No ads</h3>
+        <p>Nothing between you and the next try. Optional in-app purchases for Brox packs.</p>
+        <div class="ui"><div class="panel over" aria-hidden="true">
+          <strong>Game over</strong><b>42%</b><span>Best 57</span><em>Retry</em>
+        </div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. Call to action -->
+<section class="cta" id="get">
+  <div class="wrap">
+    <span class="face bigbox" id="bigbox" aria-hidden="true"><img src="media/game/box-jump.png" width="256" height="256" alt="" loading="lazy"><i></i><i></i></span>
+    <h2>Don't get hit.</h2>
+    <p class="lead">BoxBoii: Toughest Arcade Ever. On Android, iPhone and iPad.</p>
+    <button class="play" type="button" data-play aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg>
+      Play
+    </button>
+    <p class="nojs-only"><a id="plain-google" href="https://play.google.com/store/apps/details?id=com.maneeshbhallae.boxboii">Google Play</a> · <a id="plain-apple" href="https://apps.apple.com/app/id6846411912">App Store</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="#main"><img src="media/icon-256.png" width="30" height="30" alt="" loading="lazy">BoxBoii</a>
+    <a id="privacy-link" href="#" hidden>Privacy policy</a>
+    <p>Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<dialog class="stores" id="stores" aria-labelledby="stores-title">
+  <div class="stores-panel">
+    <button class="stores-close" id="stores-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img class="stores-icon" src="media/icon-256.png" width="256" height="256" alt="">
+    <h2 id="stores-title">Get BoxBoii</h2>
+    <p class="stores-sub">Pick your store.</p>
+    <div class="stores-buttons">
+      <a class="store" id="store-google" href="#" target="_blank" rel="noopener">
+        <span class="store-name">Google Play</span>
+        <span class="store-for">Android</span>
+      </a>
+      <a class="store" id="store-apple" href="#" target="_blank" rel="noopener">
+        <span class="store-name">App Store</span>
+        <span class="store-for">iPhone and iPad</span>
+      </a>
+      <a class="store store-web" id="store-web" href="#" target="_blank" rel="noopener">
+        <span class="store-name">Web</span>
+        <span class="store-for">Play in your browser</span>
+        <span class="store-soon" id="web-soon" hidden>Coming soon</span>
+      </a>
+    </div>
+    <p class="stores-legal">Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
